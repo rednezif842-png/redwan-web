@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redwan Nazif | Web & AI Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --primary: #00b22d; --dark: #0a0a0a; }
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background: var(--dark); color: #fff; scroll-behavior: smooth; }
+
+        /* 1. Welcome Header (መጀመሪያ የሚታየው) */
+        .welcome-hero { 
+            height: 60vh; 
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200'); 
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+        .welcome-hero h1 { font-size: 50px; margin: 0; }
+        .welcome-hero h1 span { color: var(--primary); }
+        .welcome-hero p { font-size: 18px; color: #ccc; margin-top: 10px; }
+
+        /* 2. AI Board Styling (ከWelcome በታች) */
+        .ai-section { padding: 40px 15px; background: #111; border-top: 2px solid #222; border-bottom: 2px solid #222; }
+        .board-box { 
+            max-width: 800px; margin: 0 auto; background: #1a1a1a; 
+            border: 6px solid #333; border-radius: 12px; overflow: hidden; 
+            box-shadow: 0 10px 30px rgba(0,178,45,0.2); 
+        }
+        #screen { 
+            height: 150px; padding: 15px; overflow-y: auto; background: #000; 
+            color: var(--primary); font-family: 'Courier New', monospace; 
+            text-align: left; font-size: 15px; border-bottom: 2px solid #333;
+        }
+        .board-input { padding: 15px; background: #151515; }
+        textarea { 
+            width: 100%; height: 60px; background: #000; color: #fff; 
+            border: 1px solid var(--primary); border-radius: 5px; padding: 10px; 
+            outline: none; resize: none; box-sizing: border-box; font-family: inherit;
+        }
+        .action-btns { display: flex; gap: 10px; margin-top: 10px; }
+        .ask-btn { flex: 2; background: var(--primary); color: #000; border: none; padding: 12px; font-weight: bold; cursor: pointer; border-radius: 5px; text-transform: uppercase; }
+        .lang-btn { flex: 0.5; background: #222; color: #fff; border: 1px solid #444; cursor: pointer; border-radius: 5px; font-weight: bold; }
+
+        /* 3. Services Grid (ስራዎች በፎቶ) */
+        .services-section { padding: 60px 20px; max-width: 1100px; margin: auto; text-align: center; }
+        .services-section h2 { font-size: 35px; margin-bottom: 40px; }
+        .services-section h2 span { color: var(--primary); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: #151515; border-radius: 15px; overflow: hidden; border: 1px solid #222; transition: 0.3s; }
+        .card:hover { transform: translateY(-10px); border-color: var(--primary); }
+        .card img { width: 100%; height: 200px; object-fit: cover; }
+        .card-content { padding: 20px; }
+        .card-content h3 { color: var(--primary); margin-top: 0; }
+        .card-content p { color: #888; font-size: 14px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+    <div class="welcome-hero">
+        <h1>WELCOME TO <span>REDWAN'S</span> PORTFOLIO</h1>
+        <p>I build professional Websites and Smart AI Solutions.</p>
+    </div>
+
+    <section class="ai-section">
+        <div class="board-box">
+            <div id="screen">> SYSTEM READY...<br>> SELECT LANGUAGE / ቋንቋ ይምረጡ።</div>
+            <div class="board-input">
+                <textarea id="user-input" placeholder="Type your message here... / መልዕክትዎን እዚህ ይጻፉ..."></textarea>
+                <div class="action-btns">
+                    <button class="ask-btn" onclick="runAI()">ASK ME / ጠይቁኝ</button>
+                    <button class="lang-btn" onclick="setL('en')">EN</button>
+                    <button class="lang-btn" onclick="setL('am')">AM</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="services-section">
+        <h2>My <span>Expertise</span></h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500" alt="Web Dev">
+                <div class="card-content">
+                    <h3>Web Development</h3>
+                    <p>Modern, fast, and responsive websites for your business or personal brand.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=500" alt="AI Dev">
+                <div class="card-content">
+                    <h3>AI Integration</h3>
+                    <p>Automating your customer service with smart AI chatbots and custom tools.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500" alt="Coding">
+                <div class="card-content">
+                    <h3>Custom Software</h3>
+                    <p>Tailor-made digital solutions to solve complex business problems.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align:center; padding: 40px; border-top: 1px solid #222;">
+        <a href="https://t.me/your_username" style="color:#fff; font-size:35px; margin:20px;"><i class="fab fa-telegram"></i></a>
+        <a href="mailto:rednezif533@gmail.com" style="color:#fff; font-size:35px; margin:20px;"><i class="fas fa-envelope"></i></a>
+        <p style="color:#444; margin-top:20px;">&copy; 2026 Redwan Nazif. All Rights Reserved.</p>
+    </div>
+
+    <script>
+        let currentLang = "";
+        function setL(lang) {
+            currentLang = lang;
+            const s = document.getElementById('screen');
+            s.innerHTML = (lang === 'en') ? "> LANGUAGE: ENGLISH. HOW CAN I HELP?" : "> ቋንቋ፡ አማርኛ። እንዴት ልረዳዎት እችላለሁ?";
+        }
+
+        function runAI() {
+            const inp = document.getElementById('user-input');
+            const val = inp.value.trim().toLowerCase();
+            const s = document.getElementById('screen');
+
+            if(!currentLang) { alert("Select Language!"); return; }
+            if(!val) return;
+
+            s.innerHTML += `<br><span style="color:#fff;">> YOU: ${inp.value}</span>`;
+            
+            setTimeout(() => {
+                let r = (currentLang === 'en') ? "Contact Redwan on Telegram for details." : "ለበለጠ መረጃ ረድዋንን በቴሌግራም ያግኙት።";
+                if(val.includes("benefit") || val.includes("ጥቅም")) r = (currentLang === 'en') ? "Websites grow your brand 24/7." : "ዌብሳይት ስራዎን 24 ሰዓት ያስተዋውቃል።";
+                s.innerHTML += `<br>> AI: ${r}`;
+                s.scrollTop = s.scrollHeight;
+            }, 600);
+            inp.value = "";
+        }
+    </script>
+</body>
+</html>
